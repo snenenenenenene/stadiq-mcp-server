@@ -1,6 +1,6 @@
 # Stadiq MCP server
 
-An [MCP](https://modelcontextprotocol.io) server for the [Stadiq](https://stadiq.app?utm_source=github&utm_medium=directory&utm_campaign=listing-2026-10) API: road works, De Lijn transit disruptions, air quality and operations briefings for any point in Flanders and Brussels.
+An [MCP](https://modelcontextprotocol.io) server for the [Stadiq](https://stadiq.app?utm_source=github&utm_medium=directory&utm_campaign=listing-2026-10) API: road works, De Lijn transit disruptions, air quality and operations briefings for any point in Flanders.
 
 [Glama connector](https://glama.ai/mcp/connectors/io.github.snenenenenenene/stadiq) · [Glama server listing and quality score](https://glama.ai/mcp/servers/snenenenenenene/stadiq-mcp-server)
 
@@ -23,33 +23,21 @@ Registry name: `io.github.snenenenenenene/stadiq` · npm: [`stadiq-mcp`](https:/
 | `stadiq_air_quality` | The latest NO2/PM reading from the nearest IRCELINE station, compared to WHO and EU limits, and whether the point is inside the Antwerp low-emission zone. |
 | `stadiq_briefing` | A briefing for a point: risk level, key facts, the best and worst windows in the next 24 hours, and the next rush-hour NO2 peak. |
 
-The location tools take either `locationId` (from `stadiq_locations`) or both `lat` and `lng`. Coordinates must be inside Flanders or Brussels.
+The location tools take either `locationId` (from `stadiq_locations`) or both `lat` and `lng`. Coordinates must be inside Flanders.
 
 ## Local install (stdio)
 
 You need Node.js 20 or newer and a Stadiq API key. Get a free developer key at [stadiq.app/developers](https://stadiq.app/developers).
 
-### Claude Desktop, Cursor and other MCP clients
-
-Add this to your client's MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`, and so on):
-
-```json
-{
-  "mcpServers": {
-    "stadiq": {
-      "command": "npx",
-      "args": ["-y", "stadiq-mcp@0.1.4"],
-      "env": { "STADIQ_API_KEY": "sq_live_..." }
-    }
-  }
-}
-```
-
 ### Claude Code
 
+Set `STADIQ_API_KEY` in the environment that launches Claude Code using your secret manager. Keep it out of shell history and project files. Use this user-scoped setup instead of the hosted command above:
+
 ```sh
-claude mcp add stadiq --env STADIQ_API_KEY=sq_live_... -- npx -y stadiq-mcp@0.1.4
+claude mcp add --scope user stadiq -- npx -y stadiq-mcp@0.1.4
 ```
+
+For other stdio clients, configure `npx` with arguments `-y` and `stadiq-mcp@0.1.4` in your private user settings and pass the key through the client’s secret settings.
 
 ## Configuration
 
@@ -63,7 +51,6 @@ claude mcp add stadiq --env STADIQ_API_KEY=sq_live_... -- npx -y stadiq-mcp@0.1.
 ```sh
 npm install
 npm test                          # protocol smoke test
-STADIQ_API_KEY=sq_live_... npm test   # plus one live briefing call
 ```
 
 ## Links
