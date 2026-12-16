@@ -2,7 +2,15 @@
 
 An [MCP](https://modelcontextprotocol.io) server for the [Stadiq](https://stadiq.app?utm_source=github&utm_medium=directory&utm_campaign=listing-2026-10) API: road works, De Lijn transit disruptions, air quality and operations briefings for any point in Flanders and Brussels.
 
-All four tools are read-only and return the API's JSON as both text and structured content.
+[Glama connector](https://glama.ai/mcp/connectors/io.github.snenenenenenene/stadiq) · [Glama server listing and quality score](https://glama.ai/mcp/servers/snenenenenenene/stadiq-mcp-server)
+
+The hosted server (0.1.6) exposes seven public tools over Streamable HTTP without a key. In Claude, add a custom connector with `https://stadiq.app/api/mcp`. In Claude Code, run:
+
+```sh
+claude mcp add --transport http stadiq https://stadiq.app/api/mcp
+```
+
+See the [install guide](https://stadiq.app/developers/mcp) for the public tools and other clients. The table below describes the older source in this mirror. The published npm package (0.1.4) also includes `stadiq_history`.
 
 Registry name: `io.github.snenenenenenene/stadiq` · npm: [`stadiq-mcp`](https://www.npmjs.com/package/stadiq-mcp)
 
@@ -17,7 +25,7 @@ Registry name: `io.github.snenenenenenene/stadiq` · npm: [`stadiq-mcp`](https:/
 
 The location tools take either `locationId` (from `stadiq_locations`) or both `lat` and `lng`. Coordinates must be inside Flanders or Brussels.
 
-## Install
+## Local install (stdio)
 
 You need Node.js 20 or newer and a Stadiq API key. Get a free developer key at [stadiq.app/developers](https://stadiq.app/developers).
 
@@ -30,7 +38,7 @@ Add this to your client's MCP config (`claude_desktop_config.json`, `.cursor/mcp
   "mcpServers": {
     "stadiq": {
       "command": "npx",
-      "args": ["-y", "stadiq-mcp"],
+      "args": ["-y", "stadiq-mcp@0.1.4"],
       "env": { "STADIQ_API_KEY": "sq_live_..." }
     }
   }
@@ -40,7 +48,7 @@ Add this to your client's MCP config (`claude_desktop_config.json`, `.cursor/mcp
 ### Claude Code
 
 ```sh
-claude mcp add stadiq --env STADIQ_API_KEY=sq_live_... -- npx -y stadiq-mcp
+claude mcp add stadiq --env STADIQ_API_KEY=sq_live_... -- npx -y stadiq-mcp@0.1.4
 ```
 
 ## Configuration
