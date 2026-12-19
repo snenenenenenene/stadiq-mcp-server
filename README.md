@@ -1,5 +1,7 @@
 # Stadiq MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-snenenenenenene-stadiq-mcp-server-1e4f1eb5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-snenenenenenene-stadiq-mcp-server-1e4f1eb5)
+
 An [MCP](https://modelcontextprotocol.io) server for the [Stadiq](https://stadiq.app?utm_source=github&utm_medium=directory&utm_campaign=listing-2026-10) API: road works, De Lijn transit disruptions, air quality and operations briefings for any point in Flanders.
 
 [Glama connector](https://glama.ai/mcp/connectors/io.github.snenenenenenene/stadiq) · [Glama server listing and quality score](https://glama.ai/mcp/servers/snenenenenenene/stadiq-mcp-server)
